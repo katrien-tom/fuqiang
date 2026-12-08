@@ -26,11 +26,11 @@
     "reverse_mapping": true
   },
   "outbounds": [
-    {"tag": "默认代理","type": "selector","outbounds": ["♻️ 自动选择","🐸 手动选择"],"default": "♻️ 自动选择"},
+    {"tag": "默认代理","type": "selector","outbounds": ["♻️ 自动选择","🐸 手动选择"],"default": "🐸 手动选择"},
     {"tag": "♻️ 自动选择","type": "urltest","url": "https://clients1.google.com/generate_204","interval": "5m","tolerance": 10,"outbounds": []},
     {"tag": "机场前置","type": "urltest","url": "https://clients1.google.com/generate_204","interval": "5m","tolerance": 10,"outbounds": []},
     {"tag": "落地节点","type": "selector","outbounds": []},
-    {"tag": "🐸 手动选择","type": "selector","outbounds": ["直连"]},
+    {"tag": "🐸 手动选择","type": "selector","outbounds": ["直连","落地节点"],"default": "落地节点"},
     {"tag": "漏网之鱼","type": "selector","outbounds": ["直连","默认代理"]},
     {"tag": "GLOBAL","type": "selector","outbounds": ["默认代理"]},
     {"tag": "直连", "type": "direct", "domain_resolver": "ali"}
@@ -120,13 +120,6 @@
       "enabled": true,
       "path": "/etc/sing-box/cache.db",
       "store_dns": true
-    },
-    "clash_api": {
-      "external_controller": "0.0.0.0:9095",
-      "external_ui": "/etc/sing-box/ui",
-      "external_ui_download_url": "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
-      "secret": "passwd",
-      "default_mode": "Rule"
     }
   },
   "certificate": {
